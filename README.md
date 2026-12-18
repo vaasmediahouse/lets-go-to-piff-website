@@ -7,7 +7,7 @@ A static site with no build step:
 - `index.html`: page content
 - `styles.css`: layout, colours and type (League Spartan for titles, Archivo Narrow for text)
 - `app.js`: menu, trailer, cast carousel and contact form
-- `assets/`: photos
+- `assets/`: frames from the official trailer, 1920×1080, one file per spot and none used twice. Each is named after where it appears, such as `hero.jpg` or `jerome.jpg`. The `bg-*.jpg` files are the faded backgrounds behind sections without a photo. To change a photo, upload a new one with the same name.
 
 To preview it, serve the folder with any static web server, for example `python3 -m http.server`, and open http://localhost:8000.
 

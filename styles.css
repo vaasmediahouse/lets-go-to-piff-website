@@ -404,7 +404,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   text-align: center;
 }
 
-.hero .label { margin: 0; color: var(--red); font-weight: 700; font-size: 14px; letter-spacing: 0.2em; line-height: 1.55; }
+.hero .label { margin: 0; text-shadow: 0 1px 14px rgba(13, 13, 13, 0.75); color: var(--red); font-weight: 700; font-size: 14px; letter-spacing: 0.2em; line-height: 1.55; }
 
 .hero h1 {
   font-size: clamp(38px, 8vw, 116px);
@@ -673,13 +673,6 @@ figcaption {
 }
 .card:hover .card-pic img { transform: scale(1.04); }
 
-.card-pic.amp {
-  display: grid;
-  place-items: center;
-  background: var(--red);
-  color: var(--ink);
-  font: 700 clamp(130px, 14vw, 210px)/1 var(--display);
-}
 
 /* ==========================================================================
    Approach
