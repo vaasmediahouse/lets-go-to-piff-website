@@ -1,16 +1,18 @@
 /* Let's Go To PIFF — site behaviour */
 {
-  /* Enquiries go to this address. */
-  const CONTACT_EMAIL = 'info@vaasmediahouse.com';
+  /* The form sends itself by email through Web3Forms (web3forms.com).
+     Messages go to the address the access key below was created for
+     (info@vaasmediahouse.com). The key is meant to be public: it can only
+     send to that address. To change where messages go, create a new key at
+     web3forms.com and paste it here. A claude.ai page isn't allowed to reach
+     outside services, so the form can't send from there. Whenever sending
+     fails, the form says so and offers buttons to email the enquiry instead;
+     it never opens the email app by itself. */
+  const WEB3FORMS_KEY = '93fb3848-16f3-40c5-8b64-4a75a3efd44b';
+  const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
 
-  /* The form sends itself by email through FormSubmit (formsubmit.co), a
-     free relay that needs no account. The very first enquiry makes it email
-     CONTACT_EMAIL an "Activate Form" link instead of the enquiry: click it
-     once and every enquiry after that arrives on its own. A claude.ai page
-     isn't allowed to reach outside services, so the form can't send from
-     there. Whenever sending fails, the form says so and offers buttons to
-     email the enquiry instead; it never opens the email app by itself. */
-  const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+  /* Shown on the email buttons when sending fails. */
+  const CONTACT_EMAIL = 'info@vaasmediahouse.com';
 
   const TRAILER_ID = 'xnXq29-VOew';
 
@@ -173,16 +175,16 @@
     status.textContent = 'Sending…';
     let outcome = 'failed';
     try {
-      data.append('_subject', `Let's Go To PIFF: ${area} enquiry from ${name}`);
-      data.append('_template', 'table');
+      data.append('access_key', WEB3FORMS_KEY);
+      data.append('subject', `Let's Go To PIFF: ${area} enquiry from ${name}`);
+      data.append('from_name', "Let's Go To PIFF website");
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         body: data,
         headers: { Accept: 'application/json' },
       });
       const reply = await res.json().catch(() => ({}));
-      if (res.ok && String(reply.success) !== 'false') outcome = 'sent';
-      else if (/activat/i.test(String(reply.message || ''))) outcome = 'activation';
+      if (res.ok && String(reply.success) === 'true') outcome = 'sent';
     } catch {
       /* Blocked or offline: handled below. */
     } finally {
@@ -202,9 +204,7 @@
     mailText = `To: ${CONTACT_EMAIL}\nSubject: ${subject}\n\n${body.replace(/\r\n/g, '\n')}`;
     mailActions.hidden = false;
 
-    if (outcome === 'activation') {
-      status.textContent = `Not sent yet: this form is waiting to be switched on. FormSubmit has emailed ${CONTACT_EMAIL} an "Activate Form" link. Once it's clicked, messages sent here arrive by email.`;
-    } else if (window.top !== window.self) {
+    if (window.top !== window.self) {
       status.textContent = `This preview can't send messages. The form sends from the published website. You can also email ${CONTACT_EMAIL} using a button below.`;
     } else {
       status.textContent = `Sorry, your message couldn't be sent just now. Please try again in a moment, or email ${CONTACT_EMAIL} using a button below.`;

@@ -13,7 +13,7 @@ To preview it, serve the folder with any static web server, for example `python3
 
 ## Contact form
 
-Enquiries are emailed to the address in `CONTACT_EMAIL` at the top of `app.js`. They go through [FormSubmit](https://formsubmit.co), which needs no account. The first enquiry sent from the live site makes FormSubmit email that address an "Activate Form" link. Click it once, and every later enquiry arrives automatically.
+Enquiries are emailed to info@vaasmediahouse.com through [Web3Forms](https://web3forms.com) (free plan: 250 messages a month). The access key in `WEB3FORMS_KEY` at the top of `app.js` decides where they go: it was created for that address, and it's safe to have in the page because it can only send there. To send enquiries somewhere else, create a new key at web3forms.com with the new address and replace the old one. `CONTACT_EMAIL` is only shown on the email buttons when sending fails.
 
 Test the form on the live site (letsgotopiff.com), not the claude.ai preview: claude.ai blocks outside requests, so the form can't send from there.
 
