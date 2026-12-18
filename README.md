@@ -15,4 +15,6 @@ To preview it, serve the folder with any static web server, for example `python3
 
 Enquiries are emailed to the address in `CONTACT_EMAIL` at the top of `app.js`. They go through [FormSubmit](https://formsubmit.co), which needs no account. The first enquiry sent from the live site makes FormSubmit email that address an "Activate Form" link. Click it once, and every later enquiry arrives automatically.
 
-If sending fails, the form opens the visitor's email app with the enquiry written out. It also does this wherever outside requests are blocked, such as a claude.ai preview.
+Test the form on the live site (letsgotopiff.com), not the claude.ai preview: claude.ai blocks outside requests, so the form can't send from there.
+
+If a message isn't sent, the form says why and shows two buttons, "Open in email app" and "Copy message", so the visitor can email it instead. It never opens the email app by itself.

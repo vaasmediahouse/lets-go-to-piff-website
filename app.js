@@ -5,10 +5,11 @@
 
   /* The form sends itself by email through FormSubmit (formsubmit.co), a
      free relay that needs no account. The very first enquiry makes it email
-     CONTACT_EMAIL an "Activate form" link: click it once and every enquiry
-     after that arrives on its own. A claude.ai page isn't allowed to reach
-     outside services, so there (and whenever sending fails) the form falls
-     back to opening the visitor's email app with the enquiry written out. */
+     CONTACT_EMAIL an "Activate Form" link instead of the enquiry: click it
+     once and every enquiry after that arrives on its own. A claude.ai page
+     isn't allowed to reach outside services, so the form can't send from
+     there. Whenever sending fails, the form says so and offers buttons to
+     email the enquiry instead; it never opens the email app by itself. */
   const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
   const TRAILER_ID = 'xnXq29-VOew';
@@ -167,35 +168,46 @@
     const name = String(data.get('name') || '').trim();
     const area = String(data.get('interestArea') || '').trim();
 
-    if (FORM_ENDPOINT) {
-      sendBtn.disabled = true;
-      mailActions.hidden = true;
-      status.textContent = 'Sending…';
-      try {
-        data.append('_subject', `Let's Go To PIFF: ${area} enquiry from ${name}`);
-        data.append('_template', 'table');
-        const res = await fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          body: data,
-          headers: { Accept: 'application/json' },
-        });
-        const reply = await res.json().catch(() => ({}));
-        if (!res.ok || String(reply.success) === 'false') throw new Error(String(res.status));
-        status.textContent = `Thank you, ${name}. Your ${area} enquiry has been sent to Vaas Media House. We'll be in touch.`;
-        form.reset();
-        return;
-      } catch {
-        /* Not sent: hand the enquiry to the visitor's email app instead. */
-      } finally {
-        sendBtn.disabled = false;
-      }
+    sendBtn.disabled = true;
+    mailActions.hidden = true;
+    status.textContent = 'Sending…';
+    let outcome = 'failed';
+    try {
+      data.append('_subject', `Let's Go To PIFF: ${area} enquiry from ${name}`);
+      data.append('_template', 'table');
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+      });
+      const reply = await res.json().catch(() => ({}));
+      if (res.ok && String(reply.success) !== 'false') outcome = 'sent';
+      else if (/activat/i.test(String(reply.message || ''))) outcome = 'activation';
+    } catch {
+      /* Blocked or offline: handled below. */
+    } finally {
+      sendBtn.disabled = false;
     }
 
+    if (outcome === 'sent') {
+      status.textContent = `Thank you, ${name}. Your ${area} enquiry has been sent to Vaas Media House. We'll be in touch.`;
+      form.reset();
+      return;
+    }
+
+    /* Not sent. Never open the email app by itself: explain, and offer the
+       email buttons for anyone who wants to send it that way instead. */
     const { subject, body } = compose(data);
     mailLink.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     mailText = `To: ${CONTACT_EMAIL}\nSubject: ${subject}\n\n${body.replace(/\r\n/g, '\n')}`;
     mailActions.hidden = false;
-    status.textContent = `Thank you, ${name}. Your email app should now open with your enquiry addressed to ${CONTACT_EMAIL}. Press send there to deliver it. If it didn't open, use a button below.`;
-    try { mailLink.click(); } catch {}
+
+    if (outcome === 'activation') {
+      status.textContent = `Not sent yet: this form is waiting to be switched on. FormSubmit has emailed ${CONTACT_EMAIL} an "Activate Form" link. Once it's clicked, messages sent here arrive by email.`;
+    } else if (window.top !== window.self) {
+      status.textContent = `This preview can't send messages. The form sends from the published website. You can also email ${CONTACT_EMAIL} using a button below.`;
+    } else {
+      status.textContent = `Sorry, your message couldn't be sent just now. Please try again in a moment, or email ${CONTACT_EMAIL} using a button below.`;
+    }
   });
 }
