@@ -248,7 +248,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   line-height: 1;
 }
 .logo b {
-  font: 600 clamp(19px, 1.8vw, 24px)/1 var(--display);
+  font: 700 clamp(19px, 1.8vw, 24px)/1 var(--display);
   letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: nowrap;
