@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let's Go To PIFF</title>
+  <meta name="claude:search" content="A one-page website for a feature documentary pitch, laid out like a luxury country-house hotel site: full-screen photo hero, bold geometric sans headings, split photo-and-text rows, a sliding cast carousel and an enquiry form. Bands of black, warm paper and crimson. Also a film pitch site, treatment page or one-sheet." />
+  <meta name="description" content="Let's Go To PIFF — a feature documentary by Vaas Media House, Toronto." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=League+Spartan:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header: menu left, logo centre, "Discover the film" right -->
+  <header class="top" id="top">
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+      <span class="burger" aria-hidden="true"></span><span class="txt">Menu</span>
+    </button>
+
+    <a href="#cover" class="logo" aria-label="Let's Go To PIFF, back to top">
+      <b>Let's Go To PIFF</b>
+      <small>Vaas Media House</small>
+    </a>
+
+    <a href="#logline" class="btn btn-line top-cta"><span class="long">Discover the film</span><span class="short">The film</span></a>
+  </header>
+
+  <!-- Slide-in menu panel -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+    <div class="menu-shade" id="menuShade" aria-hidden="true"></div>
+    <div class="menu-nav">
+      <button type="button" class="menu-btn menu-close" id="menuClose" aria-label="Close menu">
+        <span class="x" aria-hidden="true"></span>
+      </button>
+      <ol class="menu-list">
+        <li><a href="#trailer">Trailer</a></li>
+        <li><a href="#logline">The film</a></li>
+        <li><a href="#synopsis">Synopsis</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#ensemble">Ensemble</a></li>
+        <li><a href="#world">The world</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#stance">Stance &amp; ethics</a></li>
+        <li><a href="#distribution">Distribution</a></li>
+        <li><a href="#team">Our team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+      <div class="menu-foot">
+        <span>Vaas Media House</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero" id="cover">
+      <div class="hero-img" aria-hidden="true">
+        <img src="assets/frame-2.jpg" alt="" fetchpriority="high" />
+      </div>
+
+      <div class="hero-in">
+        <span class="label">A film about making room <br />for the voice behind the camera</span>
+        <h1>Let's Go To <em>PIFF</em></h1>
+        <p class="hero-line">The red carpet is the destination.<br />The making is the story.</p>
+        <div class="hero-cta">
+          <a href="#trailer" class="btn btn-red">Watch the trailer</a>
+        </div>
+
+        <div class="hero-foot">
+          <span>Feature documentary · 90 minutes</span>
+          <span>By Emanuel Vasconcelos, Jorge Guzman &amp; Sam Rankin</span>
+          <span>Vaas Media House · Toronto, Canada</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trailer -->
+    <section class="band dark" id="trailer">
+      <div class="wrap">
+        <div class="center">
+          <span class="label">First look</span>
+          <h2 class="h2">The official trailer</h2>
+        </div>
+
+        <div class="screen" id="trailerStage">
+          <a class="poster" id="trailerPlay" href="https://www.youtube.com/watch?v=xnXq29-VOew" target="_blank" rel="noopener noreferrer" aria-label="Play the official trailer">
+            <img src="assets/trailer-poster.jpg" alt="" />
+            <span class="play" aria-hidden="true"></span>
+          </a>
+        </div>
+
+        <div class="screen-cap">
+          <span>Let's Go To PIFF · Official trailer</span>
+          <span>Vaas Media House</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Premise / logline: centred welcome block -->
+    <section class="band warm" id="logline">
+      <div class="center">
+        <span class="label">The premise</span>
+        <h2 class="h2">When the camera belongs to you, the story changes.</h2>
+        <div class="ornament" aria-hidden="true"><i></i></div>
+        <span class="label quiet">Logline</span>
+        <p class="lead">
+          A group of people with developmental disabilities, along with Jerome Simpson, navigates the intense journey of creating their own short film, culminating in a big-screen red-carpet festival.
+        </p>
+      </div>
+    </section>
+
+    <!-- Synopsis: image left, text right -->
+    <section class="band paper" id="synopsis">
+      <div class="wrap split">
+        <figure class="pic">
+          <img src="assets/frame-1.jpg" alt="Classroom briefing and collaboration during the Pegasus filmmaking program" style="object-position: 36% 50%;" />
+          <figcaption>Classroom &amp; pre-production</figcaption>
+        </figure>
+
+        <div class="prose">
+          <span class="label">Synopsis</span>
+          <h2 class="h2">The real movie was the process of making it.</h2>
+          <p>
+            The lights are bright, the red carpet is rolled out, and the stakes are high. <strong><em>Let's Go To PIFF</em></strong> follows the participants of The Pegasus Project’s filmmaking program as they attempt to complete their films for the annual Pegasus Incredible Film Festival (PIFF).
+          </p>
+          <p>
+            From the first brainstorming session to the final edit, we witness the victories of a perfect take, the frustrations of technical difficulties, and the profound personal development that comes when a voice finally finds a platform.
+          </p>
+          <p>
+            The festival is the emotional finish line — and proof that the most unexpected celebrities often tell the most amazing tales.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Themes -->
+    <section class="band red" id="themes">
+      <div class="wrap">
+        <div class="center">
+          <span class="label">The question underneath the story</span>
+          <h2 class="h2">What does true inclusion look like when people shape their own story?</h2>
+          <p class="sub">
+            Three pillars anchor every scene — moving from personal voice, to practical authorship, to public recognition earned on screen.
+          </p>
+        </div>
+
+        <div class="pillars">
+          <article>
+            <h3>Self-expression</h3>
+            <p>At the heart of the film is the universal need to be seen, heard, and accepted — not as a subject of someone else’s story, but as a creator.</p>
+          </article>
+          <article>
+            <h3>Creative agency</h3>
+            <p>The filmmaking process becomes a powerful act of representation: ideas are tested, translated, made tangible, and shared on the filmmakers’ own terms.</p>
+          </article>
+          <article>
+            <h3>Dignity in public</h3>
+            <p>PIFF turns a community’s work into a public celebration. The standing ovation is not charity — it is recognition earned through craft, persistence, and courage.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ensemble: sliding cards -->
+    <section class="band dark" id="ensemble">
+      <div class="wrap">
+        <div class="row-head">
+          <div>
+            <span class="label">The subjects</span>
+            <h2 class="h2">A film driven by a core ensemble.</h2>
+          </div>
+          <div class="arrows" id="arrows">
+            <button type="button" id="prev" aria-label="Previous subject" aria-controls="track">&larr;</button>
+            <button type="button" id="next" aria-label="Next subject" aria-controls="track">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="track" id="track" tabindex="0" role="region" aria-label="Core ensemble">
+          <article class="card">
+            <div class="card-pic">
+              <img src="assets/trailer-poster.jpg" alt="Jerome Simpson in the Pegasus classroom" style="object-position: 66% 40%;" />
+            </div>
+            <span class="label">Lead guide</span>
+            <h3>Jerome Simpson</h3>
+            <p class="role">PIFF Festival Director</p>
+            <p>Charismatic and passionate, Jerome holds the creative and logistical center of the project. He guides the class, motivates the filmmakers, and connects the classroom to the festival’s big-screen promise.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-pic">
+              <img src="assets/frame-3.jpg" alt="A participant performing in front of the green screen" style="object-position: 52% 40%;" />
+            </div>
+            <span class="label">Story spine</span>
+            <h3>The filmmakers</h3>
+            <p class="role">Participants in the Pegasus filmmaking program</p>
+            <p>A group of filmmakers representing different stages of life, disability, and filmmaking ambition. Their short films, creative decisions, and evolving confidence form the emotional spine of the documentary.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-pic amp" aria-hidden="true">&amp;</div>
+            <span class="label">Emotional context</span>
+            <h3>The families</h3>
+            <p class="role">Close relatives of the main participants</p>
+            <p>Family members provide emotional context: the challenging journeys that came before and the significant, evolving influence of the Pegasus program.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- The world: text left, staggered photos right -->
+    <section class="band warm" id="world">
+      <div class="wrap split">
+        <div class="prose">
+          <span class="label">The setting</span>
+          <h2 class="h2">A creative crucible.</h2>
+          <p class="lead">The film moves through the lived-in spaces where a community learns to make movies:</p>
+          <ol class="journey">
+            <li>The Pegasus classroom</li>
+            <li>The production floor</li>
+            <li>The edit</li>
+            <li>The annual PIFF gala</li>
+          </ol>
+          <p>
+            This is an intimate, accessible world with a natural timeline and a clear climax. Its texture comes from the work itself: casting, scriptwriting, translating complex concepts into practical short films, and finding a way through technical difficulty together.
+          </p>
+        </div>
+
+        <div class="duo">
+          <figure>
+            <img src="assets/frame-1.jpg" alt="Pegasus classroom preparation" style="object-position: 34% 50%;" />
+            <figcaption>The classroom</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/frame-2.jpg" alt="On-set production and performance energy" style="object-position: 24% 50%;" />
+            <figcaption>Production floor</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Approach: full-bleed picture, then notes -->
+    <section id="approach">
+      <div class="feature">
+        <img src="assets/frame-3.jpg" alt="A performer directing in frame during filming" />
+        <div class="wrap">
+          <span class="label">Director's approach · Form &amp; tone</span>
+          <h2>Hybrid.<br />Observational.<br /><em>Character-driven.</em></h2>
+        </div>
+      </div>
+
+      <div class="band dark after-feature">
+        <div class="wrap approach-grid">
+          <blockquote class="lead">
+            Intimate handheld footage of classroom and production scenes captures the pure passion and spontaneity of the creative process. The professional scale of the PIFF red carpet and the short films themselves become a natural counterpoint.
+          </blockquote>
+
+          <dl class="specs">
+            <div>
+              <dt>Camera movement</dt>
+              <dd>Intimate handheld presence inside the classroom &amp; production floor</dd>
+            </div>
+            <div>
+              <dt>Visual counterpoint</dt>
+              <dd>Elevated theatrical scale of the PIFF gala &amp; finished student shorts</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stance, references & ethics -->
+    <section class="band red" id="stance">
+      <div class="wrap">
+        <div class="stance">
+          <div>
+            <span class="label">Point of view</span>
+            <h2>No pity.<br />No distance.<br />Just the work.</h2>
+          </div>
+
+          <div class="prose">
+            <p class="lead">The film must celebrate the joy and deep dignity of the participants’ accomplishments while remaining open about the difficulties.</p>
+            <p>Its purpose is to challenge the media’s historical tendency to either ignore people with developmental disabilities or portray them as objects of pity or inspiration. By focusing on their role as creators and storytellers, the film shifts the narrative power.</p>
+            <p>True inclusion means providing the tools for self-representation — and building a community model that can inspire similar programs globally.</p>
+          </div>
+        </div>
+
+        <div class="refs">
+          <div>
+            <span class="label">Proposal references</span>
+            <ul class="rows films">
+              <li><i>Autism: The Musical</i><span>2007</span></li>
+              <li><i>Crip Camp: A Disability Revolution</i><span>2020</span></li>
+              <li><i>Life, Animated</i><span>2016</span></li>
+            </ul>
+          </div>
+          <div>
+            <span class="label">Ethical frame</span>
+            <ul class="rows ethics">
+              <li>Informed consent</li>
+              <li>Safe working conditions</li>
+              <li>Respectful representation</li>
+              <li>Human story and creative agency remain the main focus — not disability</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Distribution -->
+    <section class="band paper" id="distribution">
+      <div class="wrap">
+        <div class="center">
+          <span class="label">Release strategy</span>
+          <h2 class="h2">A local story with global reach.</h2>
+        </div>
+
+        <div class="paths">
+          <article>
+            <span class="label">Festival pathway</span>
+            <h3>Festival-first, community backed.</h3>
+            <ul class="targets">
+              <li>IDFA</li><li>Hot Docs</li><li>Sheffield Doc/Fest</li><li>ReFrame / Change Makers</li>
+            </ul>
+            <p>The character focus and social relevance make the project highly festival-friendly.</p>
+          </article>
+
+          <article>
+            <span class="label">Broadcasters &amp; streamers</span>
+            <h3>Public value with broad appeal.</h3>
+            <ul class="targets">
+              <li>TVO</li><li>CBC Gem</li><li>Bell TV</li><li>Documentary channels</li><li>NFB</li><li>Netflix</li><li>Hulu</li><li>Disney+</li>
+            </ul>
+            <p>Traditional broadcast and streamer pathways are identified in the proposal; final positioning is in development.</p>
+          </article>
+
+          <article>
+            <span class="label">Educational &amp; impact</span>
+            <h3>A film that travels beyond the screen.</h3>
+            <ul class="targets">
+              <li>Disability advocacy groups</li><li>Film schools</li><li>Community organizations</li>
+            </ul>
+            <p>An impact tool for inclusive arts programming and changing social perceptions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="band dark" id="team">
+      <div class="wrap">
+        <div class="center">
+          <span class="label">Our team</span>
+          <h2 class="h2">Made by people who believe the frame can move.</h2>
+        </div>
+
+        <div class="team">
+          <article>
+            <!-- Photo placeholder: replace the span with <img src="assets/..." alt="Emanuel Vasconcelos" /> -->
+            <div class="portrait"><span aria-hidden="true">EV</span></div>
+            <h3>Emanuel Vasconcelos</h3>
+            <span class="label">Executive producer / Director / Cinematographer</span>
+          </article>
+          <article>
+            <!-- Photo placeholder: replace the span with <img src="assets/..." alt="Sam Rankin" /> -->
+            <div class="portrait"><span aria-hidden="true">SR</span></div>
+            <h3>Sam Rankin</h3>
+            <span class="label">Producer / Screenwriter</span>
+          </article>
+          <article>
+            <!-- Photo placeholder: replace the span with <img src="assets/..." alt="Jorge Guzman" /> -->
+            <div class="portrait"><span aria-hidden="true">JG</span></div>
+            <h3>Jorge Guzman</h3>
+            <span class="label">Producer / Screenwriter</span>
+          </article>
+        </div>
+
+        <p class="company">Production company<b>Vaas Media House · Toronto, Canada</b></p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="band red" id="contact">
+      <div class="wrap contact">
+        <div>
+          <span class="label">Get in touch</span>
+          <h2>Let's make <em>room</em> for this.</h2>
+          <p class="lead">We are welcoming conversations with co-producers, impact investors, sales agents, and non-fiction grant partners.</p>
+          <p class="direct">Or write to us at <a href="mailto:info@vaasmediahouse.com">info@vaasmediahouse.com</a></p>
+        </div>
+
+        <form class="form" id="contactForm" novalidate>
+          <div class="fields">
+            <label class="field" for="name">
+              <span>Name</span>
+              <input type="text" id="name" name="name" required placeholder="Your full name" autocomplete="name" />
+            </label>
+            <label class="field" for="org">
+              <span>Organization / company</span>
+              <input type="text" id="org" name="organization" required placeholder="Company or organization" autocomplete="organization" />
+            </label>
+            <label class="field" for="email">
+              <span>Email</span>
+              <input type="email" id="email" name="email" required placeholder="you@organization.com" autocomplete="email" />
+            </label>
+            <label class="field" for="area">
+              <span>Interest area</span>
+              <select id="area" name="interestArea" required>
+                <option value="" disabled selected>Select an area</option>
+                <option value="Co-Producer">Co-Producer</option>
+                <option value="Impact Investor">Impact Investor</option>
+                <option value="Sales Agent">Sales Agent</option>
+                <option value="Non-Fiction Grant Partner">Non-Fiction Grant Partner</option>
+                <option value="Festival / Distribution">Festival / Distribution</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-foot">
+            <button type="submit" class="btn btn-ink" id="sendBtn">Start a conversation <span aria-hidden="true">&rarr;</span></button>
+            <p class="status" id="contactStatus" role="status" aria-live="polite"></p>
+            <div class="mail-actions" id="mailActions" hidden>
+              <a class="btn btn-line" id="mailLink" href="mailto:info@vaasmediahouse.com">Open in email app</a>
+              <button type="button" class="btn btn-line" id="copyBtn">Copy message</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="footer">
+    <a href="#cover" class="logo">
+      <b>Let's Go To PIFF</b>
+      <small>A feature documentary by Vaas Media House</small>
+    </a>
+
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#trailer">Trailer</a>
+      <a href="#logline">The film</a>
+      <a href="#synopsis">Synopsis</a>
+      <a href="#ensemble">Ensemble</a>
+      <a href="#approach">Approach</a>
+      <a href="#distribution">Distribution</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="foot-base">
+      <span>© 2026 Vaas Media House. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
