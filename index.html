@@ -7,9 +7,9 @@
   <meta name="claude:search" content="A one-page website for a feature documentary pitch, laid out like a luxury country-house hotel site: full-screen photo hero, bold geometric sans headings, split photo-and-text rows, a sliding cast carousel and an enquiry form. Bands of black, warm paper and crimson, with faded film stills behind the text sections. Also a film pitch site, treatment page or one-sheet." />
   <meta name="description" content="Let's Go To PIFF — a feature documentary by Vaas Media House, Toronto." />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=League+Spartan:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/archivo-narrow.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/archivo-narrow-italic.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -60,7 +60,11 @@
     <!-- Hero -->
     <section class="hero" id="cover">
       <div class="hero-img" aria-hidden="true">
-        <img src="assets/hero.jpg" alt="" fetchpriority="high" />
+        <picture>
+          <source type="image/avif" media="(max-aspect-ratio: 3/4)" srcset="assets/fast/hero-phone.avif" />
+          <source type="image/avif" srcset="assets/fast/hero-1280.avif 1280w, assets/fast/hero-1920.avif 1920w" sizes="max(100vw, 178vh)" />
+          <img src="assets/hero.jpg" alt="" fetchpriority="high" />
+        </picture>
       </div>
 
       <div class="hero-in">
@@ -89,7 +93,10 @@
 
         <div class="screen" id="trailerStage">
           <a class="poster" id="trailerPlay" href="https://www.youtube.com/watch?v=xnXq29-VOew" target="_blank" rel="noopener noreferrer" aria-label="Play the official trailer">
-            <img src="assets/poster.jpg" alt="" />
+            <picture>
+              <source type="image/avif" srcset="assets/fast/poster-640.avif 640w, assets/fast/poster-960.avif 960w, assets/fast/poster-1280.avif 1280w" sizes="(max-width: 1378px) 90vw, 1240px" />
+              <img src="assets/poster.jpg" alt="" loading="lazy" decoding="async" />
+            </picture>
             <span class="play" aria-hidden="true"></span>
           </a>
         </div>
@@ -103,7 +110,10 @@
 
     <!-- Premise / logline: centred welcome block -->
     <section class="band warm has-bg" id="logline">
-      <img class="bg" src="assets/bg-premise.jpg" alt="" loading="lazy" decoding="async" />
+      <picture>
+        <source type="image/avif" srcset="assets/fast/bg-premise-1920.avif" />
+        <img class="bg" src="assets/bg-premise.jpg" alt="" loading="lazy" decoding="async" />
+      </picture>
       <div class="center">
         <span class="label">The premise</span>
         <h2 class="h2">When the camera belongs to you, the story changes.</h2>
@@ -119,7 +129,10 @@
     <section class="band paper" id="synopsis">
       <div class="wrap split">
         <figure class="pic">
-          <img src="assets/synopsis.jpg" alt="A participant learning the camera while a mentor points out the settings" style="object-position: 75% 50%;" />
+          <picture>
+            <source type="image/avif" srcset="assets/fast/synopsis-960.avif 960w, assets/fast/synopsis-1440.avif 1440w, assets/fast/synopsis-1920.avif 1920w" sizes="(max-width: 640px) 134vw, (max-width: 960px) 200vw, (max-width: 1378px) 93vw, 1270px" />
+            <img src="assets/synopsis.jpg" alt="A participant learning the camera while a mentor points out the settings" style="object-position: 75% 50%;" loading="lazy" decoding="async" />
+          </picture>
           <figcaption>Classroom &amp; pre-production</figcaption>
         </figure>
 
@@ -141,7 +154,10 @@
 
     <!-- Themes -->
     <section class="band red has-bg" id="themes">
-      <img class="bg" src="assets/bg-themes.jpg" alt="" loading="lazy" decoding="async" />
+      <picture>
+        <source type="image/avif" srcset="assets/fast/bg-themes-1920.avif" />
+        <img class="bg" src="assets/bg-themes.jpg" alt="" loading="lazy" decoding="async" />
+      </picture>
       <div class="wrap">
         <div class="center">
           <span class="label">The question underneath the story</span>
@@ -185,7 +201,10 @@
         <div class="track" id="track" tabindex="0" role="region" aria-label="Core ensemble">
           <article class="card">
             <div class="card-pic">
-              <img src="assets/jerome.jpg" alt="Jerome Simpson laughing during a session, clipboard in hand" style="object-position: 20% 50%;" />
+              <picture>
+                <source type="image/avif" srcset="assets/fast/jerome-960.avif 960w, assets/fast/jerome-1440.avif 1440w, assets/fast/jerome-1920.avif 1920w" sizes="(max-width: 640px) 110vw, (max-width: 960px) 119vw, (max-width: 1378px) 62vw, 836px" />
+                <img src="assets/jerome.jpg" alt="Jerome Simpson laughing during a session, clipboard in hand" style="object-position: 20% 50%;" loading="lazy" decoding="async" />
+              </picture>
             </div>
             <span class="label">Lead guide</span>
             <h3>Jerome Simpson</h3>
@@ -195,7 +214,10 @@
 
           <article class="card">
             <div class="card-pic">
-              <img src="assets/filmmakers.jpg" alt="A filmmaker smiling with a clapperboard on his lap" style="object-position: 92% 50%;" />
+              <picture>
+                <source type="image/avif" srcset="assets/fast/filmmakers-960.avif 960w, assets/fast/filmmakers-1440.avif 1440w, assets/fast/filmmakers-1920.avif 1920w" sizes="(max-width: 640px) 110vw, (max-width: 960px) 119vw, (max-width: 1378px) 62vw, 836px" />
+                <img src="assets/filmmakers.jpg" alt="A filmmaker smiling with a clapperboard on his lap" style="object-position: 92% 50%;" loading="lazy" decoding="async" />
+              </picture>
             </div>
             <span class="label">Story spine</span>
             <h3>The filmmakers</h3>
@@ -205,7 +227,10 @@
 
           <article class="card">
             <div class="card-pic">
-              <img src="assets/families.jpg" alt="A participant smiling beside a family member in the Pegasus classroom" style="object-position: 100% 50%;" />
+              <picture>
+                <source type="image/avif" srcset="assets/fast/families-960.avif 960w, assets/fast/families-1440.avif 1440w, assets/fast/families-1920.avif 1920w" sizes="(max-width: 640px) 110vw, (max-width: 960px) 119vw, (max-width: 1378px) 62vw, 836px" />
+                <img src="assets/families.jpg" alt="A participant smiling beside a family member in the Pegasus classroom" style="object-position: 100% 50%;" loading="lazy" decoding="async" />
+              </picture>
             </div>
             <span class="label">Emotional context</span>
             <h3>The families</h3>
@@ -236,11 +261,17 @@
 
         <div class="duo">
           <figure>
-            <img src="assets/world-classroom.jpg" alt="Jerome Simpson leading a session in the Pegasus classroom" style="object-position: 38% 50%;" />
+            <picture>
+              <source type="image/avif" srcset="assets/fast/world-classroom-960.avif 960w, assets/fast/world-classroom-1440.avif 1440w, assets/fast/world-classroom-1920.avif 1920w" sizes="(max-width: 960px) 105vw, (max-width: 1378px) 47vw, 645px" />
+              <img src="assets/world-classroom.jpg" alt="Jerome Simpson leading a session in the Pegasus classroom" style="object-position: 38% 50%;" loading="lazy" decoding="async" />
+            </picture>
             <figcaption>The classroom</figcaption>
           </figure>
           <figure>
-            <img src="assets/world-production.jpg" alt="A participant smiling over her shoulder from her wheelchair" style="object-position: 73% 50%;" />
+            <picture>
+              <source type="image/avif" srcset="assets/fast/world-production-960.avif 960w, assets/fast/world-production-1440.avif 1440w, assets/fast/world-production-1920.avif 1920w" sizes="(max-width: 960px) 105vw, (max-width: 1378px) 47vw, 645px" />
+              <img src="assets/world-production.jpg" alt="A participant smiling over her shoulder from her wheelchair" style="object-position: 73% 50%;" loading="lazy" decoding="async" />
+            </picture>
             <figcaption>Production floor</figcaption>
           </figure>
         </div>
@@ -249,7 +280,10 @@
 
     <!-- Approach: one photo behind the title and the notes -->
     <section id="approach">
-      <img class="approach-img" src="assets/approach.jpg" alt="A masked performer stepping through a gold tinsel curtain" />
+      <picture>
+        <source type="image/avif" srcset="assets/fast/approach-960.avif 960w, assets/fast/approach-1440.avif 1440w, assets/fast/approach-1920.avif 1920w" sizes="max(100vw, 1600px)" />
+        <img class="approach-img" src="assets/approach.jpg" alt="A masked performer stepping through a gold tinsel curtain" loading="lazy" decoding="async" />
+      </picture>
       <div class="feature">
         <div class="wrap">
           <span class="label">Director's approach · Form &amp; tone</span>
@@ -279,7 +313,10 @@
 
     <!-- Stance, references & ethics -->
     <section class="band red has-bg" id="stance">
-      <img class="bg" src="assets/bg-stance.jpg" alt="" loading="lazy" decoding="async" style="object-position: 80% 50%;" />
+      <picture>
+        <source type="image/avif" srcset="assets/fast/bg-stance-1920.avif" />
+        <img class="bg" src="assets/bg-stance.jpg" alt="" loading="lazy" decoding="async" style="object-position: 80% 50%;" />
+      </picture>
       <div class="wrap">
         <div class="stance">
           <div>
@@ -318,7 +355,10 @@
 
     <!-- Distribution -->
     <section class="band paper has-bg" id="distribution">
-      <img class="bg" src="assets/bg-distribution.jpg" alt="" loading="lazy" decoding="async" />
+      <picture>
+        <source type="image/avif" srcset="assets/fast/bg-distribution-1920.avif" />
+        <img class="bg" src="assets/bg-distribution.jpg" alt="" loading="lazy" decoding="async" />
+      </picture>
       <div class="wrap">
         <div class="center">
           <span class="label">Release strategy</span>
@@ -358,7 +398,10 @@
 
     <!-- Team -->
     <section class="band dark has-bg" id="team">
-      <img class="bg" src="assets/bg-team.jpg" alt="" loading="lazy" decoding="async" />
+      <picture>
+        <source type="image/avif" srcset="assets/fast/bg-team-1920.avif" />
+        <img class="bg" src="assets/bg-team.jpg" alt="" loading="lazy" decoding="async" />
+      </picture>
       <div class="wrap">
         <div class="center">
           <span class="label">Our team</span>
@@ -392,7 +435,10 @@
 
     <!-- Contact -->
     <section class="band red has-bg" id="contact">
-      <img class="bg" src="assets/bg-contact.jpg" alt="" loading="lazy" decoding="async" />
+      <picture>
+        <source type="image/avif" srcset="assets/fast/bg-contact-1920.avif" />
+        <img class="bg" src="assets/bg-contact.jpg" alt="" loading="lazy" decoding="async" />
+      </picture>
       <div class="wrap contact">
         <div>
           <span class="label">Get in touch</span>

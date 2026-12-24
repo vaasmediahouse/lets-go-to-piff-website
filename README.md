@@ -2,12 +2,14 @@
 
 Pitch website for the feature documentary *Let's Go To PIFF* by Vaas Media House.
 
-A static site with no build step:
+A static site. Only changing a photo needs an extra step:
 
 - `index.html`: page content
 - `styles.css`: layout, colours and type (League Spartan for titles, Archivo Narrow for text)
 - `app.js`: menu, trailer, cast carousel and contact form
-- `assets/`: frames from the official trailer, 1920×1080, one file per spot and none used twice. Each is named after where it appears, such as `hero.jpg` or `jerome.jpg`. The `bg-*.jpg` files are the faded backgrounds behind sections without a photo. To change a photo, upload a new one with the same name.
+- `assets/`: frames from the official trailer, 1920×1080, one file per spot and none used twice. Each is named after where it appears, such as `hero.jpg` or `jerome.jpg`. The `bg-*.jpg` files are the faded backgrounds behind sections without a photo. To change a photo, upload a new one with the same name, then remake its fast copies (below), or visitors will keep seeing the old one.
+- `assets/fast/`: small AVIF copies of the photos, which is what most visitors load. Browsers without AVIF get the full JPGs. To remake them: `npm install --no-save sharp`, then `node tools/make-fast-images.mjs` (add names, such as `hero jerome`, to redo only those).
+- `fonts/`: League Spartan and Archivo Narrow (both under the SIL Open Font License), served from the site itself
 
 To preview it, serve the folder with any static web server, for example `python3 -m http.server`, and open http://localhost:8000.
 
