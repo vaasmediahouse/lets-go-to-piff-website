@@ -112,6 +112,18 @@ img { display: block; max-width: 100%; }
 picture { display: contents; }
 a { color: inherit; }
 
+/* "Vaas Media House", linked to the company site wherever it appears.
+   The padding only enlarges the tap area; it doesn't move the text. */
+.vmh {
+  padding-block: 8px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.25s;
+}
+.vmh:hover { color: var(--red); }
+.logo .vmh { padding-block: 5px 12px; text-decoration: none; }
+
 h1, h2, h3 {
   margin: 0;
   font-family: var(--display);
@@ -295,9 +307,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   justify-items: center;
   gap: 7px;
   text-align: center;
-  text-decoration: none;
   line-height: 1;
 }
+.logo-title { display: grid; text-decoration: none; }
 .logo b {
   font: 700 clamp(19px, 1.8vw, 24px)/1 var(--display);
   letter-spacing: 0.01em;

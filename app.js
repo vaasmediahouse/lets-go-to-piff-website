@@ -192,7 +192,13 @@
     }
 
     if (outcome === 'sent') {
-      status.textContent = `Thank you, ${name}. Your ${area} enquiry has been sent to Vaas Media House. We'll be in touch.`;
+      const company = document.createElement('a');
+      company.className = 'vmh';
+      company.href = 'https://vaasmediahouse.com';
+      company.target = '_blank';
+      company.rel = 'noopener';
+      company.textContent = 'Vaas Media House';
+      status.replaceChildren(`Thank you, ${name}. Your ${area} enquiry has been sent to `, company, ". We'll be in touch.");
       form.reset();
       return;
     }
