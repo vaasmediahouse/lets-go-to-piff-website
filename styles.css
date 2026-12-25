@@ -116,13 +116,11 @@ a { color: inherit; }
    The padding only enlarges the tap area; it doesn't move the text. */
 .vmh {
   padding-block: 8px;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  text-decoration: none;
   transition: color 0.25s;
 }
 .vmh:hover { color: var(--red); }
-.logo .vmh { padding-block: 5px 12px; text-decoration: none; }
+.logo .vmh { padding-block: 5px 12px; }
 
 h1, h2, h3 {
   margin: 0;
