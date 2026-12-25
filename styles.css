@@ -1086,6 +1086,7 @@ figcaption {
 
   .team article { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .team .label { letter-spacing: 0.03em; }
+  .team .bio-text { text-align: center; text-wrap: pretty; }
 
   .top { gap: 10px; }
   .menu-btn .txt, .top .logo small, .long { display: none; }
