@@ -15,6 +15,7 @@ const jobs = [
   { name: 'poster', widths: [640, 960, 1280], quality: PHOTO },
   ...['synopsis', 'jerome', 'filmmakers', 'families', 'world-classroom', 'world-production', 'approach']
     .map((name) => ({ name, widths: [960, 1440, 1920], quality: PHOTO })),
+  ...['emanuel', 'sam', 'jorge'].map((n) => ({ name: `team-${n}`, widths: [480, 960], quality: PHOTO })),
   ...['premise', 'themes', 'stance', 'distribution', 'team', 'contact']
     .map((n) => ({ name: `bg-${n}`, widths: [1920], quality: FADED })),
 ];

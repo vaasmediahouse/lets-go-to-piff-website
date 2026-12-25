@@ -7,7 +7,7 @@ A static site. Only changing a photo needs an extra step:
 - `index.html`: page content
 - `styles.css`: layout, colours and type (League Spartan for titles, Archivo Narrow for text)
 - `app.js`: menu, trailer, cast carousel and contact form
-- `assets/`: frames from the official trailer, 1920×1080, one file per spot and none used twice. Each is named after where it appears, such as `hero.jpg` or `jerome.jpg`. The `bg-*.jpg` files are the faded backgrounds behind sections without a photo. To change a photo, upload a new one with the same name, then remake its fast copies (below), or visitors will keep seeing the old one.
+- `assets/`: frames from the official trailer, 1920×1080, one file per spot and none used twice. Each is named after where it appears, such as `hero.jpg` or `jerome.jpg`. The `bg-*.jpg` files are the faded backgrounds behind sections without a photo. The `team-*.jpg` files are the team portraits, 960×1200, shown in black and white by `styles.css`. To change a photo, upload a new one with the same name, then remake its fast copies (below), or visitors will keep seeing the old one.
 - `assets/fast/`: small AVIF copies of the photos, which is what most visitors load. Browsers without AVIF get the full JPGs. To remake them: `npm install --no-save sharp`, then `node tools/make-fast-images.mjs` (add names, such as `hero jerome`, to redo only those).
 - `fonts/`: League Spartan and Archivo Narrow (both under the SIL Open Font License), served from the site itself
 
