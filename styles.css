@@ -889,6 +889,7 @@ figcaption {
   margin-top: clamp(56px, 7vw, 88px);
 }
 .team .bio { display: grid; align-content: start; gap: 14px; margin-top: 26px; }
+.team .bio-text { display: grid; align-content: start; gap: 14px; }
 .team .label { margin: 0 0 6px; letter-spacing: 0.09em; line-height: 1.7; text-align: center; text-wrap: balance; }
 .team h3 { font-size: clamp(26px, 2.5vw, 34px); text-align: center; }
 .team p { color: var(--cream-soft); }
@@ -897,6 +898,13 @@ figcaption {
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--black-2);
+}
+/* Side by side: names, titles and bios share rows, so all three bios start level
+   even when one title takes two lines. */
+@media (min-width: 961px) {
+  .team { row-gap: 0; }
+  .team article { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .team .bio { grid-row: span 3; grid-template-rows: subgrid; row-gap: 14px; }
 }
 /* Three very different photos: black and white makes them one set. */
 .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
