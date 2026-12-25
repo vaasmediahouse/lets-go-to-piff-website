@@ -869,6 +869,8 @@ figcaption {
   gap: 18px;
   padding-top: 28px;
   border-top: 1px solid var(--ink);
+  text-align: center;
+  text-wrap: balance;
 }
 .paths .label { margin: 0; }
 .paths h3 { font-size: clamp(24px, 2.2vw, 30px); }
@@ -877,14 +879,20 @@ figcaption {
 .targets {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   row-gap: 4px;
   font: 500 13px/1.7 var(--sans);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+/* The dots sit outside the text flow, so a line that ends in one stays centred */
+.targets li { position: relative; padding: 0 12px; }
 .targets li:not(:last-child)::after {
   content: "·";
-  margin: 0 10px;
+  position: absolute;
+  left: 100%;
+  transform: translateX(-50%);
+  letter-spacing: 0;
   color: var(--red-deep);
 }
 
