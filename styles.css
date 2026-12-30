@@ -272,7 +272,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   box-shadow: 0 1px 0 var(--rule-dark);
 }
 .top.solid::before { opacity: 0; }
-.top.solid .btn-line:hover { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.top.solid .btn-red:hover { background: var(--ink); border-color: var(--ink); color: var(--cream); }
 
 .top-cta { justify-self: end; min-height: 44px; padding: 0 22px; }
 .short { display: none; }
@@ -1115,6 +1115,11 @@ figcaption {
   .track { grid-auto-columns: 86%; }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .foot-base { justify-content: center; text-align: center; }
+}
+
+/* Smallest phones: centre the logo between the menu and the button, so they don't touch */
+@media (max-width: 350px) {
+  .top { grid-template-columns: auto minmax(0, 1fr) auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
