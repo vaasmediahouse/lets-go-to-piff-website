@@ -873,6 +873,11 @@ figcaption {
   text-wrap: balance;
 }
 .paths .label { margin: 0; }
+/* Side by side, the label, title, list and text each start on the same line in every column */
+@media (min-width: 961px) {
+  .paths { grid-template-rows: repeat(4, auto); row-gap: 0; }
+  .paths article { grid-row: span 4; grid-template-rows: subgrid; }
+}
 .paths h3 { font-size: clamp(24px, 2.2vw, 30px); }
 .paths p { color: var(--ink-soft); }
 
@@ -880,6 +885,7 @@ figcaption {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-content: flex-start;
   row-gap: 4px;
   font: 500 13px/1.7 var(--sans);
   letter-spacing: 0.14em;
