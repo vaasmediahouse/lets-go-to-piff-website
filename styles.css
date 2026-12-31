@@ -867,12 +867,10 @@ figcaption {
   display: grid;
   align-content: start;
   gap: 18px;
-  padding-top: 28px;
-  border-top: 1px solid var(--ink);
   text-align: center;
   text-wrap: balance;
 }
-.paths .label { margin: 0; }
+.paths .label { margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
 /* Side by side, the label, title, list and text each start on the same line in every column */
 @media (min-width: 961px) {
   .paths { grid-template-rows: repeat(4, auto); row-gap: 0; }
