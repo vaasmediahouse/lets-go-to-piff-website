@@ -140,7 +140,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    Bands & type
    ========================================================================== */
 
-.band { padding: clamp(80px, 11vw, 150px) var(--gutter); }
+.band { padding: clamp(40px, 5.5vw, 75px) var(--gutter); }
 
 /* A trailer frame faded into the background of sections without a photo */
 .has-bg { position: relative; isolation: isolate; overflow: hidden; }
@@ -1034,7 +1034,7 @@ figcaption {
    ========================================================================== */
 
 .foot {
-  padding: clamp(64px, 8vw, 104px) var(--gutter) 36px;
+  padding: clamp(32px, 4vw, 52px) var(--gutter) 36px;
   background: var(--black);
   color: var(--cream);
   text-align: center;
