@@ -721,7 +721,7 @@ figcaption {
 .card p { color: var(--cream-soft); max-width: 52ch; }
 
 .card-pic {
-  aspect-ratio: 5 / 6;
+  aspect-ratio: 1 / 1;
   margin-bottom: 14px;
   overflow: hidden;
   background: var(--black-2);
