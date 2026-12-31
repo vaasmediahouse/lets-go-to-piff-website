@@ -10,8 +10,8 @@ const FADED = 42;      // quality of the bg-* photos, which show at 20% opacity
 
 const jobs = [
   { name: 'hero', widths: [1280, 1920], quality: PHOTO },
-  /* Phones only ever show the middle of the hero, so they get just that part, at full height. */
-  { name: 'hero', suffix: 'phone', crop: { left: 550, top: 0, width: 820, height: 1080 }, quality: PHOTO },
+  /* Phones only ever show the man in the hero, so they get just that part, at full height. */
+  { name: 'hero', suffix: 'phone', crop: { left: 1070, top: 0, width: 820, height: 1080 }, quality: PHOTO },
   { name: 'poster', widths: [640, 960, 1280], quality: PHOTO },
   ...['synopsis', 'jerome', 'filmmakers', 'families', 'world-classroom', 'world-production', 'approach']
     .map((name) => ({ name, widths: [960, 1440, 1920], quality: PHOTO })),
