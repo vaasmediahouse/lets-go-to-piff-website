@@ -1114,10 +1114,12 @@ figcaption {
   .team .bio-text { text-align: center; text-wrap: pretty; }
 
   .top { gap: 10px; }
-  .menu-btn .txt, .top .logo small, .long { display: none; }
+  .menu-btn .txt, .long { display: none; }
   .short { display: inline; }
   .top-cta { min-height: 40px; padding: 0 12px; font-size: 12px; letter-spacing: 0.14em; }
+  .top .logo { gap: 5px; }
   .top .logo b { font-size: 17px; }
+  .top .logo small { font-size: 9px; letter-spacing: 0.24em; white-space: nowrap; }
 
   .track { grid-auto-columns: 86%; }
   .fields { grid-template-columns: minmax(0, 1fr); }
